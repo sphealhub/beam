@@ -1,0 +1,17 @@
+# binaries
+*.exe
+*.dll
+*.so
+*.dylib
+
+# test
+*.test
+
+# beam
+*.beam
+
+# macos
+.DS_Store
+
+# editors
+.idea/
