@@ -22,6 +22,10 @@ func New(input string) *Lexer {
 	}
 }
 
+func IsIndent(char rune) bool {
+	return unicode.IsLetter(char) || unicode.IsDigit(char) || char == '_'
+}
+
 func (lex *Lexer) Tokenize() []token.Token {
 	var tokens []token.Token
 
@@ -38,6 +42,10 @@ func (lex *Lexer) Tokenize() []token.Token {
 		}
 
 		switch {
+		case unicode.IsSpace(char):
+			lex.source.Next()
+		case IsIndent(char):
+			tokens = append(tokens, lex.ScanIndet())
 		default:
 			fmt.Printf("Unknown character %c\n", char)
 			os.Exit(1)
