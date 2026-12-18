@@ -4,7 +4,6 @@ import (
 	"beam/internal/token"
 	"beam/pkg/types"
 	"fmt"
-	"os"
 	"unicode"
 )
 
@@ -22,34 +21,55 @@ func New(input string) *Lexer {
 	}
 }
 
-func (lex *Lexer) Tokenize() []token.Token {
+func (l *Lexer) pair(second rune, single token.Kind, double token.Kind) token.Token {
+	if next, ok := l.source.Peek(); ok && next == second {
+		l.source.Next()
+		return token.Empty(double)
+	}
+
+	return token.Empty(single)
+}
+
+func (l *Lexer) double(char rune, kind token.Kind) token.Token {
+	if next, ok := l.source.Peek(); ok && next == char {
+		l.source.Next()
+		return token.Empty(kind)
+	}
+
+	return token.New(token.Invalid, string(char))
+}
+
+func (l *Lexer) Tokenize() ([]token.Token, error) {
 	var tokens []token.Token
 
-	for !lex.source.AtEnd() {
-		char, ok := lex.source.Peek()
+	for !l.source.AtEnd() {
+		char, ok := l.source.Peek()
 
 		if !ok {
 			break
 		}
 
-		if char > unicode.MaxASCII {
-			fmt.Printf("Invalid character %c\n", char)
-			os.Exit(1)
-		}
+		var tok token.Token
 
 		switch {
 		case unicode.IsSpace(char):
-			lex.source.Next()
-		case unicode.IsLetter(char) || char == '_':
-			tokens = append(tokens, lex.ScanIndet())
-		case unicode.IsDigit(char):
-			tokens = append(tokens, lex.ScanNumber())
+			l.source.Next()
+			continue
+		case isLetter(char) || char == '_':
+			tok = l.scanIndet()
+		case isDigit(char):
+			tok = l.scanNumber()
 		default:
-			fmt.Printf("Unknown character %c\n", char)
-			os.Exit(1)
+			tok = l.scanSymbol()
 		}
+
+		if tok.Kind == token.Invalid {
+			return nil, fmt.Errorf("invalid token %q", tok.Value)
+		}
+
+		tokens = append(tokens, tok)
 	}
 
 	tokens = append(tokens, token.Empty(token.Eof))
-	return tokens
+	return tokens, nil
 }

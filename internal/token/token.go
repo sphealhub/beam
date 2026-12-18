@@ -3,7 +3,8 @@ package token
 type Kind int
 
 const (
-	Ident Kind = iota
+	Invalid Kind = iota
+	Ident
 	Comment
 	Eof
 
@@ -28,14 +29,46 @@ const (
 	Import
 	keyword_end
 
+	operator_start
 	Plus    // +
 	Minus   // -
 	Slash   // /
 	Star    // *
 	Percent // %
+
+	Eq  // ==
+	Neq // !=
+	Lt  // <
+	Gt  // >
+	Lte // <=
+	Gte // >=
+
+	And  // &&
+	Or   // ||
+	Bang // !
+
+	Assign      // =
+	PlusAssign  // +=
+	MinusAssign // -=
+	StarAssign  // *=
+	SlashAssign // /=
+	operator_end
+
+	LParen   // (
+	RParen   // )
+	LBrace   // {
+	RBrace   // }
+	LBracket // [
+	RBracket // ]
+	Comma    // ,
+	Colon    // :
+	Dot      // .
+	DotDot   // ..
+	Arrow    // ->
 )
 
 var tokens = [...]string{
+	Invalid: "invalid",
 	Ident:   "ident",
 	Comment: "comment",
 	Eof:     "eof",
@@ -62,6 +95,35 @@ var tokens = [...]string{
 	Slash:   "/",
 	Star:    "*",
 	Percent: "%",
+
+	Eq:  "==",
+	Neq: "!=",
+	Lt:  "<",
+	Gt:  ">",
+	Lte: "<=",
+	Gte: ">=",
+
+	And:  "&&",
+	Or:   "||",
+	Bang: "!",
+
+	Assign:      "=",
+	PlusAssign:  "+=",
+	MinusAssign: "-=",
+	StarAssign:  "*=",
+	SlashAssign: "/=",
+
+	LParen:   "(",
+	RParen:   ")",
+	LBrace:   "{",
+	RBrace:   "}",
+	LBracket: "[",
+	RBracket: "]",
+	Comma:    ",",
+	Colon:    ":",
+	Dot:      ".",
+	DotDot:   "..",
+	Arrow:    "->",
 }
 
 type Token struct {
@@ -83,4 +145,8 @@ func (tok *Token) IsLiteral() bool {
 
 func (tok *Token) IsKeyword() bool {
 	return tok.Kind > keyword_start && tok.Kind < keyword_end
+}
+
+func (tok *Token) IsOperator() bool {
+	return tok.Kind > operator_start && tok.Kind < operator_end
 }
