@@ -5,7 +5,6 @@ type Kind int
 const (
 	Invalid Kind = iota
 	Ident
-	Comment
 	Eof
 
 	literal_start
@@ -70,7 +69,6 @@ const (
 var tokens = [...]string{
 	Invalid: "invalid",
 	Ident:   "ident",
-	Comment: "comment",
 	Eof:     "eof",
 
 	String: "string",

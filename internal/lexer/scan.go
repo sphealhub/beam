@@ -143,6 +143,18 @@ func (l *Lexer) scanSymbol() token.Token {
 	return token.New(token.Invalid, string(char))
 }
 
+func (l *Lexer) skipComment() {
+	for !l.source.AtEnd() {
+		char, ok := l.source.Peek()
+
+		if !ok || char == '\n' {
+			return
+		}
+
+		l.source.Next()
+	}
+}
+
 func isLetter(char rune) bool {
 	return (char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z')
 }

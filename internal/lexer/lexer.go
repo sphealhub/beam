@@ -55,6 +55,9 @@ func (l *Lexer) Tokenize() ([]token.Token, error) {
 		case unicode.IsSpace(char):
 			l.source.Next()
 			continue
+		case char == '#':
+			l.skipComment()
+			continue
 		case isLetter(char) || char == '_':
 			tok = l.scanIndet()
 		case isDigit(char):
