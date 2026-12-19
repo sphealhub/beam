@@ -61,6 +61,7 @@ const (
 	RBracket // ]
 	Comma    // ,
 	Colon    // :
+	Semi     // ;
 	Dot      // .
 	DotDot   // ..
 	Arrow    // ->
@@ -119,6 +120,7 @@ var tokens = [...]string{
 	RBracket: "]",
 	Comma:    ",",
 	Colon:    ":",
+	Semi:     ";",
 	Dot:      ".",
 	DotDot:   "..",
 	Arrow:    "->",

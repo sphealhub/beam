@@ -138,9 +138,34 @@ func (l *Lexer) scanSymbol() token.Token {
 		return token.Empty(token.Comma)
 	case ':':
 		return token.Empty(token.Colon)
+	case ';':
+		return token.Empty(token.Semi)
 	}
 
 	return token.New(token.Invalid, string(char))
+}
+
+func (l *Lexer) scanString() token.Token {
+	l.source.Next()
+	var value []rune
+
+	for !l.source.AtEnd() {
+		char, ok := l.source.Peek()
+
+		if !ok || char == '\n' {
+			break
+		}
+
+		l.source.Next()
+
+		if char == '"' {
+			return token.New(token.String, string(value))
+		}
+
+		value = append(value, char)
+	}
+
+	return token.New(token.Invalid, string(value))
 }
 
 func (l *Lexer) skipComment() {

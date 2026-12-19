@@ -62,6 +62,8 @@ func (l *Lexer) Tokenize() ([]token.Token, error) {
 			tok = l.scanIndet()
 		case isDigit(char):
 			tok = l.scanNumber()
+		case char == '"':
+			tok = l.scanString()
 		default:
 			tok = l.scanSymbol()
 		}
